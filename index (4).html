@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivazen CRM — Alex Nusbaum · Daytona Beach</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#E24B4A;--red-d:#c33;--gold:#BA7517;--gold-l:#FFF3DC;--gold-d:#854F0B;
+  --green:#3B6D11;--green-l:#EAF3DE;--blue:#185FA5;--blue-l:#E6F1FB;
+  --amber:#854F0B;--amber-l:#FAEEDA;--gray:#5F5E5A;--gray-l:#F1EFE8;
+  --danger-l:#FCEBEB;--danger:#A32D2D;
+  --bg:#F7F6F2;--surface:#fff;--border:rgba(0,0,0,0.1);
+  --text:#1a1a18;--text2:#5F5E5A;--text3:#9c9b96;
+  --r:10px;--rsm:6px;--font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
+.shell{display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:50;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red)}
+.brand-sub{font-size:10px;color:var(--text3);font-weight:400}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab{padding:5px 11px;border-radius:var(--rsm);cursor:pointer;font-size:12px;border:none;background:transparent;color:var(--text2);font-family:var(--font);font-weight:500;transition:all .15s}
+.tab:hover{background:var(--gray-l)}
+.tab.active{background:var(--text);color:#fff}
+.main{flex:1;padding:14px 16px;max-width:960px;margin:0 auto;width:100%}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.card-hdr h2{font-size:13px;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:14px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:11px 13px}
+.mlabel{font-size:11px;color:var(--text3);margin-bottom:3px}
+.mval{font-size:22px;font-weight:600}
+.btn{padding:6px 12px;border-radius:var(--rsm);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:12px;color:var(--text);font-family:var(--font);font-weight:500;display:inline-flex;align-items:center;gap:5px;transition:background .12s;white-space:nowrap}
+.btn:hover{background:var(--gray-l)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-primary:hover{background:var(--red-d)}
+.btn-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn-green{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-sm{padding:3px 9px;font-size:11px}
+.btn-icon{padding:4px 8px;font-size:11px}
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.pp{background:var(--blue-l);color:var(--blue)}
+.pw{background:var(--amber-l);color:var(--amber)}
+.pa{background:var(--green-l);color:var(--green)}
+.pc{background:var(--gold-l);color:var(--gold-d);border:1px solid #EF9F27}
+.pl{background:var(--danger-l);color:var(--danger)}
+.banner{padding:9px 12px;border-radius:var(--rsm);font-size:12px;margin-bottom:10px;line-height:1.5}
+.bb{background:var(--blue-l);color:#0C447C}
+.bg{background:var(--green-l);color:var(--green)}
+.ba{background:var(--amber-l);color:var(--amber)}
+.br{background:var(--danger-l);color:var(--danger)}
+.bgold{background:var(--gold-l);color:var(--gold-d);border:1px solid #EF9F27}
+.contact-row{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:var(--rsm);transition:background .1s}
+.contact-row:last-child{border-bottom:none}
+.contact-row:hover{background:var(--gray-l)}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.avp{background:var(--blue-l);color:var(--blue)}
+.avw{background:var(--amber-l);color:var(--amber)}
+.ava{background:var(--green-l);color:var(--green)}
+.avc{background:var(--gold-l);color:var(--gold-d)}
+.avl{background:var(--danger-l);color:var(--danger)}
+.contact-info{flex:1;min-width:0}
+.cname{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csub{font-size:11px;color:var(--text2)}
+.rbar{height:3px;background:var(--gray-l);border-radius:2px;margin-top:4px;width:90px}
+.rfill{height:100%;border-radius:2px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ff{display:flex;flex-direction:column;gap:4px}
+.ff label{font-size:11px;color:var(--text2);font-weight:500}
+.ff.full{grid-column:1/-1}
+input,select,textarea{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:var(--rsm);background:#fff;color:var(--text);font-size:13px;font-family:var(--font);outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{resize:vertical;min-height:60px}
+.filter-wrap{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.fbtn{padding:3px 10px;border-radius:20px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:11px;color:var(--text2);font-family:var(--font);font-weight:500;transition:all .12s}
+.fbtn:hover{background:var(--gray-l)}
+.fbtn.on{background:var(--text);color:#fff;border-color:var(--text)}
+.fbtn.on-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);display:flex;align-items:flex-start;justify-content:center;padding:30px 10px;z-index:200;overflow-y:auto}
+.modal{background:var(--surface);border-radius:var(--r);padding:18px 20px;width:580px;max-width:98vw;margin-bottom:40px}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.modal-hdr h3{font-size:15px;font-weight:600}
+.sec-hdr{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;margin-top:14px;font-weight:600}
+.info-row{display:flex;gap:8px;padding:5px 0;font-size:12px;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.ikey{color:var(--text2);width:110px;flex-shrink:0}
+.log-entry{padding:7px 0;border-bottom:1px solid var(--border)}
+.log-entry:last-child{border-bottom:none}
+.ldate{font-size:10px;color:var(--text3);font-family:var(--mono)}
+.ltext{font-size:12px;margin-top:2px;line-height:1.5}
+.map-wrap{width:100%;height:360px;border-radius:var(--r);border:1px solid var(--border);background:#cfe8c9;position:relative;overflow:hidden;cursor:grab;user-select:none}
+.map-wrap.grabbing{cursor:grabbing}
+.map-inner{position:absolute;width:200%;height:200%;transition:none}
+.mroad-h{position:absolute;background:rgba(255,255,255,.55);left:0;right:0}
+.mroad-v{position:absolute;background:rgba(255,255,255,.55);top:0;bottom:0}
+.mlabel-map{position:absolute;font-size:10px;color:rgba(0,0,0,.35);font-weight:700;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:10;transition:transform .15s}
+.pin:hover{transform:translate(-50%,-100%) scale(1.18)}
+.pin.in-route{z-index:11}
+.pin-circle{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.9);margin:0 auto 3px;box-shadow:0 1px 5px rgba(0,0,0,.3);transition:all .15s}
+.pin.in-route .pin-circle{width:22px;height:22px;border-color:var(--red)}
+.pin-name{font-size:10px;font-weight:600;background:rgba(255,255,255,.92);padding:1px 5px;border-radius:3px;white-space:nowrap;text-align:center;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.you-pin{position:absolute;transform:translate(-50%,-50%);z-index:20;pointer-events:none}
+.you-dot{width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 3px rgba(226,75,74,.3)}
+.route-svg{position:absolute;inset:0;pointer-events:none}
+.route-svg line{stroke:var(--red);stroke-width:2;stroke-dasharray:6 4}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text2)}
+.ldot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.map-controls{position:absolute;bottom:10px;right:10px;display:flex;flex-direction:column;gap:4px;z-index:15}
+.map-btn{width:28px;height:28px;border-radius:var(--rsm);background:var(--surface);border:1px solid var(--border);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--text2)}
+.map-btn:hover{background:var(--gray-l)}
+.route-ol{list-style:none;counter-reset:stop}
+.route-ol li{counter-increment:stop;display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
+.route-ol li:last-child{border-bottom:none}
+.route-ol li::before{content:counter(stop);width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+.clock-big{font-family:var(--mono);font-size:42px;font-weight:500;text-align:center;padding:14px;color:var(--text);letter-spacing:.04em}
+.survey-wrap{max-height:70vh;overflow-y:auto;padding-right:4px}
+.sq{margin-bottom:14px}
+.sq .ql{font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.radio-row{display:flex;gap:12px;flex-wrap:wrap}
+.radio-row label{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:5px}
+.check-grid label{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:4px 6px;border-radius:var(--rsm);border:1px solid var(--border);background:var(--surface)}
+.check-grid label:hover{background:var(--gray-l)}
+.ci-card{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--border);border-radius:var(--rsm);cursor:pointer;margin-bottom:7px;transition:background .12s}
+.ci-card:hover{background:var(--gray-l)}
+.ci-card.selected{border-color:var(--red);background:#FEF2F2}
+.dist-badge{font-size:10px;color:var(--text3);font-family:var(--mono);white-space:nowrap}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid var(--border);border-top-color:var(--red);border-radius:50%;animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:28px 0;color:var(--text3);font-size:13px}
+.time-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--border)}
+.time-row:last-child{border-bottom:none}
+.week-hdr{display:grid;grid-template-columns:80px 1fr 1fr 1fr 1fr;gap:6px;font-size:11px;font-weight:600;color:var(--text2);padding:5px 0;border-bottom:1px solid var(--border);margin-bottom:6px}
+.week-row{display:grid;grid-template-columns:80px 1fr 1fr 1fr 1fr;gap:6px;font-size:12px;padding:5px 0;border-bottom:1px solid var(--border)}
+.week-row:last-child{border-bottom:none}
+.email-thread{border:1px solid var(--border);border-radius:var(--rsm);overflow:hidden;margin-bottom:10px}
+.email-msg{padding:10px 12px;font-size:12px;line-height:1.6;border-bottom:1px solid var(--border)}
+.email-msg:last-child{border-bottom:none}
+.email-msg.sent{background:#F7F6F2}
+.email-meta{font-size:10px;color:var(--text3);margin-bottom:4px;display:flex;justify-content:space-between}
+.divider{height:1px;background:var(--border);margin:12px 0}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="topbar">
+  <div class="brand"><div class="dot"></div>Vivazen CRM<span class="brand-sub">Alex Nusbaum · Daytona Beach</span></div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('pipeline')">Pipeline</button>
+    <button class="tab" onclick="switchTab('map')">Map & Route</button>
+    <button class="tab" onclick="switchTab('checkin')">Check-in</button>
+    <button class="tab" onclick="switchTab('clock')">Time & Miles</button>
+    <button class="tab" onclick="switchTab('email')">Email</button>
+    <button class="tab" onclick="switchTab('activity')">Activity</button>
+  </div>
+</div>
+<div class="main">
+
+<!-- PIPELINE -->
+<div id="tab-pipeline">
+  <div class="metrics" id="metrics-row"></div>
+  <div class="card">
+    <div class="card-hdr">
+      <h2>All accounts</h2>
+      <button class="btn btn-primary btn-sm" onclick="openAdd()">+ Add account</button>
+    </div>
+    <div class="filter-wrap" id="filter-wrap"></div>
+    <input type="text" id="srch" placeholder="Search by name or business..." oninput="renderList()" style="margin-bottom:12px">
+    <div id="contact-list"></div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div id="tab-map" style="display:none">
+  <div class="card">
+    <div class="card-hdr">
+      <h2>Territory map</h2>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm" id="ai-route-btn" onclick="buildAIRoute()">✨ AI route</button>
+        <button class="btn btn-sm" onclick="clearRoute()">✕ Clear</button>
+      </div>
+    </div>
+    <div class="banner bb" style="margin-bottom:10px">Click pins to add to route. Drag to pan. Use +/− or scroll to zoom.</div>
+    <div class="map-wrap" id="map-wrap">
+      <div class="map-inner" id="map-inner">
+        <svg class="route-svg" id="route-svg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 200 200" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="map-controls">
+        <button class="map-btn" onclick="mapZoom(1)">+</button>
+        <button class="map-btn" onclick="mapZoom(-1)">−</button>
+        <button class="map-btn" id="locate-btn" onclick="locateMe()" title="My location">⊙</button>
+      </div>
+    </div>
+    <div class="legend" id="map-legend"></div>
+  </div>
+  <div class="card">
+    <div class="card-hdr">
+      <h2>Today's route <span id="route-count" style="color:var(--text3);font-weight:400;font-size:12px"></span></h2>
+      <button class="btn btn-primary btn-sm" id="start-route-btn" style="display:none" onclick="switchTab('checkin')">Start route →</button>
+    </div>
+    <div id="route-list-el"><div class="empty" style="padding:16px 0">Select pins or use AI route</div></div>
+    <div id="route-summary" style="font-size:12px;color:var(--text2);margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- CHECKIN -->
+<div id="tab-checkin" style="display:none">
+  <div class="card">
+    <div class="card-hdr"><h2>GPS check-in</h2><span id="gps-loc-badge" class="pill pp" style="display:none"></span></div>
+    <div class="banner ba" id="gps-banner">Getting your location to sort nearby accounts...</div>
+    <div class="sec-hdr" style="margin-top:0">Nearby accounts</div>
+    <div id="nearby-list"></div>
+    <div id="ci-form" style="display:none">
+      <div class="divider"></div>
+      <div id="ci-selected-header"></div>
+      <div class="survey-wrap">
+        <div class="sec-hdr" style="margin-top:8px">Visit outcome</div>
+        <div class="sq">
+          <div class="ql">Sale result</div>
+          <div class="radio-row">
+            <label><input type="radio" name="sv-sale" value="sold" onchange="toggleNoSaleReason()"> ✓ Sale made</label>
+            <label><input type="radio" name="sv-sale" value="nosale" onchange="toggleNoSaleReason()"> No sale</label>
+          </div>
+          <div id="no-sale-reasons" style="display:none;margin-top:8px">
+            <div class="ql" style="margin-bottom:6px">Reason for no sale (select all that apply)</div>
+            <div class="check-grid">
+              <label><input type="checkbox" class="nsr"> Not interested</label>
+              <label><input type="checkbox" class="nsr"> Happy with competitor</label>
+              <label><input type="checkbox" class="nsr"> Price too high</label>
+              <label><input type="checkbox" class="nsr"> No shelf space</label>
+              <label><input type="checkbox" class="nsr"> Owner not in</label>
+              <label><input type="checkbox" class="nsr"> Too many SKUs already</label>
+              <label><input type="checkbox" class="nsr"> Low foot traffic</label>
+              <label><input type="checkbox" class="nsr"> No kratom category</label>
+              <label><input type="checkbox" class="nsr"> Will call back</label>
+              <label><input type="checkbox" class="nsr"> Needs approval</label>
+            </div>
+            <input type="text" id="nsr-other" placeholder="Other reason (write in)..." style="margin-top:7px">
+          </div>
+        </div>
+
+        <div class="sec-hdr">Vivazen products on shelf</div>
+        <div class="sq">
+          <div class="check-grid" id="sku-checks"></div>
+        </div>
+
+        <div class="sec-hdr">Competitors present</div>
+        <div class="sq">
+          <div class="check-grid" id="comp-checks"></div>
+        </div>
+
+        <div class="sec-hdr">Kratom brand shelf count</div>
+        <div class="sq">
+          <div class="ql">How many kratom brands are stocked? (breakdown)</div>
+          <div class="form-grid" style="margin-top:6px">
+            <div class="ff"><label>Total kratom brands</label><input type="number" id="sv-brands" placeholder="e.g. 4" min="0"></div>
+            <div class="ff"><label>Vivazen facings</label><input type="number" id="sv-facings" placeholder="e.g. 6" min="0"></div>
+            <div class="ff"><label>Competitor facings</label><input type="number" id="sv-compfacings" placeholder="e.g. 12" min="0"></div>
+            <div class="ff"><label>Shelf position</label>
+              <select id="sv-position">
+                <option>Eye level</option><option>Top shelf</option><option>Bottom shelf</option><option>Counter display</option><option>End cap</option><option>Behind counter</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-hdr">Product location in store</div>
+        <div class="sq">
+          <div class="radio-row">
+            <label><input type="radio" name="sv-loc" value="Front"> Front of store</label>
+            <label><input type="radio" name="sv-loc" value="Middle"> Middle</label>
+            <label><input type="radio" name="sv-loc" value="Back"> Back</label>
+            <label><input type="radio" name="sv-loc" value="Counter"> Counter</label>
+            <label><input type="radio" name="sv-loc" value="N/A"> N/A</label>
+          </div>
+        </div>
+
+        <div class="sec-hdr">POS / marketing material left</div>
+        <div class="sq">
+          <div class="check-grid">
+            <label><input type="checkbox" id="pos-flyer"> Flyer / menu</label>
+            <label><input type="checkbox" id="pos-bogo"> BOGO promo</label>
+            <label><input type="checkbox" id="pos-sign"> Shelf sign</label>
+            <label><input type="checkbox" id="pos-counter"> Counter display</label>
+            <label><input type="checkbox" id="pos-samples"> Samples</label>
+            <label><input type="checkbox" id="pos-none"> Nothing left</label>
+          </div>
+        </div>
+
+        <div class="sec-hdr">What's selling in this store</div>
+        <div class="sq">
+          <div class="ql">Top-selling category in this store</div>
+          <div class="radio-row" style="margin-bottom:8px">
+            <label><input type="radio" name="sv-cat" value="Energy"> Energy shots</label>
+            <label><input type="radio" name="sv-cat" value="Kratom"> Kratom</label>
+            <label><input type="radio" name="sv-cat" value="CBD"> CBD</label>
+            <label><input type="radio" name="sv-cat" value="Tobacco"> Tobacco/vape</label>
+            <label><input type="radio" name="sv-cat" value="Mixed"> Mixed</label>
+          </div>
+          <textarea id="sv-selling" placeholder="What products or brands are moving fastest? Any trends noticed?" style="min-height:50px"></textarea>
+        </div>
+
+        <div class="sec-hdr">Key decision maker (KDM)</div>
+        <div class="sq">
+          <div class="form-grid">
+            <div class="ff"><label>KDM name</label><input id="sv-kdm" placeholder="Owner / manager name"></div>
+            <div class="ff"><label>Best time to reach KDM</label>
+              <select id="sv-besttime">
+                <option>Mornings (8am–11am)</option><option>Late morning (11am–1pm)</option>
+                <option>Afternoon (1pm–4pm)</option><option>Late afternoon (4pm–6pm)</option>
+                <option>Evenings</option><option>Weekdays only</option><option>Weekends only</option>
+              </select>
+            </div>
+            <div class="ff"><label>KDM typically in store?</label>
+              <select id="sv-kdmin">
+                <option>Always</option><option>Mornings only</option><option>Afternoons only</option>
+                <option>Weekdays</option><option>Weekends</option><option>Rarely / call ahead</option>
+              </select>
+            </div>
+            <div class="ff"><label>KDM personality type</label>
+              <select id="sv-personality">
+                <option>Data-driven / analytical</option><option>Relationship-first</option>
+                <option>Price-sensitive</option><option>Trend follower</option>
+                <option>Skeptical / hard to sell</option><option>Loyal to brands</option><option>Impulse buyer</option>
+              </select>
+            </div>
+          </div>
+          <div class="ff full" style="margin-top:6px"><label>Recommended sales approach for this KDM</label>
+            <select id="sv-approach">
+              <option>Lead with data and sell-through numbers</option>
+              <option>Lead with relationship / personal connection</option>
+              <option>Lead with BOGO / promotional pricing</option>
+              <option>Lead with product samples</option>
+              <option>Lead with social proof (other stores carrying it)</option>
+              <option>Lead with trend / category growth story</option>
+              <option>Follow up via text/email first</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sec-hdr">Staff & employees</div>
+        <div class="sq">
+          <div id="staff-list">
+            <div class="staff-entry form-grid" id="staff-0">
+              <div class="ff"><label>Name</label><input class="staff-name" placeholder="Employee name"></div>
+              <div class="ff"><label>Role</label>
+                <select class="staff-role">
+                  <option>Owner</option><option>Manager</option><option>Shift lead</option>
+                  <option>Cashier</option><option>Stock / back office</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-sm" onclick="addStaffRow()" style="margin-top:4px">+ Add employee</button>
+        </div>
+
+        <div class="sec-hdr">Visit notes</div>
+        <div class="sq">
+          <textarea id="sv-notes" placeholder="Anything else — observations, objections, things to follow up on..." style="min-height:70px"></textarea>
+          <div style="margin-top:7px;display:flex;gap:7px">
+            <button class="btn btn-sm" onclick="aiCleanNotes('sv-notes','sv-ai-res')">✨ AI clean notes</button>
+          </div>
+          <div id="sv-ai-res"></div>
+        </div>
+
+        <button class="btn btn-primary" onclick="submitCheckin()" style="margin-top:8px;width:100%">✓ Submit check-in</button>
+      </div>
+    </div>
+    <div class="sec-hdr" style="margin-top:14px">Today's check-ins</div>
+    <div id="ci-log"></div>
+  </div>
+</div>
+
+<!-- TIME & MILES -->
+<div id="tab-clock" style="display:none">
+  <div class="card">
+    <div class="card-hdr">
+      <h2>Time clock</h2>
+      <span id="clock-badge" class="pill pl">Clocked out</span>
+    </div>
+    <div class="clock-big" id="clock-disp">00:00:00</div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px">
+      <button class="btn btn-green" id="ci-btn2" onclick="clockIn()">▶ Clock in</button>
+      <button class="btn" id="pause-btn" onclick="togglePause()" disabled>⏸ Pause</button>
+      <button class="btn" id="co-btn" onclick="clockOut()" disabled>■ Clock out</button>
+    </div>
+    <div id="clock-gps" class="banner bb" style="font-size:11px">GPS location will be captured at clock-in.</div>
+    <div class="sec-hdr">GPS mileage (auto-tracked)</div>
+    <div class="banner bg" style="font-size:12px">Mileage is calculated automatically from GPS while clocked in. No manual entry needed.</div>
+    <div id="mile-today" style="font-size:12px;color:var(--text2);padding:6px 0"></div>
+    <div class="sec-hdr">Weekly log</div>
+    <div class="week-hdr"><span>Day</span><span>Clock in</span><span>Clock out</span><span>Hours</span><span>Miles</span></div>
+    <div id="weekly-log"></div>
+  </div>
+</div>
+
+<!-- EMAIL -->
+<div id="tab-email" style="display:none">
+  <div class="card">
+    <div class="card-hdr"><h2>Email</h2>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm" onclick="openComposeModal()">+ Compose</button>
+        <button class="btn btn-sm btn-primary" onclick="openEmailSettings()">⚙ Connect email</button>
+      </div>
+    </div>
+    <div class="banner bb" id="email-connect-banner">Connect your Gmail or Outlook to send and track emails from within the CRM. All sent messages are logged to the account timeline.</div>
+    <div class="sec-hdr" style="margin-top:4px">Sent messages</div>
+    <div id="email-log"></div>
+  </div>
+</div>
+
+<!-- ACTIVITY -->
+<div id="tab-activity" style="display:none">
+  <div class="card">
+    <div class="card-hdr"><h2>Activity log</h2></div>
+    <div id="activity-log"></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /shell -->
+<div id="modal-root"></div>
+
+<script>
+const PIN_COLORS={Prospect:'#378ADD',Warm:'#EF9F27',Active:'#3B6D11',Customer:'#BA7517',Lost:'#9c9b96'};
+const STATUS_ORDER=['Prospect','Warm','Active','Customer','Lost'];
+const PILL_CLS={Prospect:'pp',Warm:'pw',Active:'pa',Customer:'pc',Lost:'pl'};
+const AV_CLS={Prospect:'avp',Warm:'avw',Active:'ava',Customer:'avc',Lost:'avl'};
+const SKUS=['Energy Focus','Strong Relief','Stress Relief','Ult Silver','Ult Red','Ult Gold','Ult Diamond','Honey','Gummies','Caps'];
+const COMPETITORS=['Feel Free','OPMS','MIT 45','Seven Seas','Seven Stacks','OHMS','7OH','Perks','Powder'];
+
+let contacts=[
+  {id:1,name:"Mike Torres",business:"Sunrise Smoke Shop",phone:"386-555-0101",email:"mike@sunrisesmoke.com",address:"145 Canal St, Daytona Beach FL",status:"Customer",mapX:38,mapY:42,notes:"High traffic smoke shop. Energy Focus moves fast. KDM is Mike, in mornings.",lastOrder:"2025-05-14",restockDays:21,logs:[{date:"2025-05-28",text:"Check-in · Sold 2 cases Energy Focus, 1 Strong Relief. Set up counter display.",type:"checkin"},{date:"2025-06-01",text:"Follow-up call. Ready for 2-case reorder of Energy Focus.",type:"log"}],emails:[],checkins:[],lat:29.2108,lng:-81.0228},
+  {id:2,name:"Diane Fuller",business:"Fuller's Convenience",phone:"386-555-0148",email:"diane@fullersconv.com",address:"88 Beville Rd, Daytona Beach FL",status:"Warm",mapX:55,mapY:30,notes:"Owner skeptical. Carries Feel Free and OPMS. Needs sell-through data.",lastOrder:null,restockDays:null,logs:[{date:"2025-05-30",text:"Cold call. Left BOGO flyer. She said come back next week.",type:"log"}],emails:[],checkins:[],lat:29.1985,lng:-81.0050},
+  {id:3,name:"Carlos Reyes",business:"Reyes Gas & Go",phone:"386-555-0177",email:"carlos.reyes@gmail.com",address:"32 US-1, Ormond Beach FL",status:"Prospect",mapX:70,mapY:20,notes:"High-volume location on US-1. Kratom section exists but no Vivazen yet.",lastOrder:null,restockDays:null,logs:[],emails:[],checkins:[],lat:29.2850,lng:-81.0560},
+  {id:4,name:"Pat Simmons",business:"Beachside Vape & Smoke",phone:"386-555-0122",email:"pat@beachsidevape.com",address:"201 Third Ave, Daytona Beach FL",status:"Active",mapX:25,mapY:55,notes:"Vape-focused but expanding kratom section. Has MIT 45 and 7OH. Wants trial.",lastOrder:null,restockDays:null,logs:[{date:"2025-06-02",text:"Visited. Left samples of Energy Focus and Stress Relief. Very receptive.",type:"log"}],emails:[],checkins:[],lat:29.2020,lng:-81.0310},
+  {id:5,name:"Lena Park",business:"Park's Quick Stop",phone:"386-555-0133",email:"lena@parksquickstop.com",address:"17 Oak Hill Rd, Oak Hill FL",status:"Lost",mapX:80,mapY:68,notes:"Not interested. Happy with current powder vendor.",lastOrder:null,restockDays:null,logs:[{date:"2025-05-15",text:"Final call. Declined. Revisit in 3 months.",type:"log"}],emails:[],checkins:[],lat:28.8600,lng:-80.8600},
+  {id:6,name:"Ray Okonkwo",business:"Ray's Corner Store",phone:"386-555-0199",email:"ray@rayscorner.com",address:"500 Nova Rd, Daytona Beach FL",status:"Customer",mapX:45,mapY:62,notes:"Top account. Energy Focus #1 seller. Very loyal. Restock every 2 weeks.",lastOrder:"2025-05-20",restockDays:14,logs:[{date:"2025-06-01",text:"Delivered 3 cases. Set up end-cap display. KDM Ray always in mornings.",type:"checkin"},{date:"2025-06-02",text:"Sent follow-up email re: summer promo.",type:"email"}],emails:[{date:"2025-06-02",subject:"Summer Promo for Ray's Corner Store",body:"Hi Ray, just following up on our visit. I wanted to share details on our upcoming summer BOGO promo...",sent:true}],checkins:[],lat:29.1870,lng:-81.0190},
+  {id:7,name:"Sandra Tran",business:"S&T Tobacco & More",phone:"386-555-0244",email:"sandra@sttobacco.com",address:"1200 Ridgewood Ave, Holly Hill FL",status:"Warm",mapX:60,mapY:48,notes:"Expanding kratom section. Currently carries Seven Seas and Feel Free. Interested in Energy Focus.",lastOrder:null,restockDays:null,logs:[{date:"2025-06-01",text:"First visit. Very interested in BOGO deal. Left flyer and 4 samples.",type:"log"}],emails:[],checkins:[],lat:29.2390,lng:-81.0430},
+  {id:8,name:"Jerome Banks",business:"Banks Mini Mart",phone:"386-555-0301",email:"jerome@banksmart.com",address:"88 Mason Ave, Daytona Beach FL",status:"Active",mapX:33,mapY:38,notes:"High foot traffic. KDM Jerome in afternoons. Has 6 kratom brands. Needs better placement.",lastOrder:null,restockDays:null,logs:[{date:"2025-05-29",text:"Visit. Left counter display and samples. Jerome liked the Energy Focus packaging.",type:"log"}],emails:[],checkins:[],lat:29.2145,lng:-81.0270}
+];
+
+let route=[];
+let currentFilter='all';
+let nextId=30;
+let clockedIn=false,clockPaused=false,clockStart=null,pauseStart=null,pausedTotal=0,clockInterval=null;
+let clockSessions=[];
+let weeklyLog=[
+  {day:'Mon 6/2',in:'8:03 AM',out:'4:47 PM',hours:'8h 44m',miles:'34.2'},
+  {day:'Tue 6/3',in:'7:58 AM',out:'5:12 PM',hours:'9h 14m',miles:'41.7'},
+  {day:'Wed 6/4',in:'8:15 AM',out:'4:30 PM',hours:'8h 15m',miles:'28.9'},
+];
+let checkinLog=[];
+let emailLog=[];
+let activeCheckinId=null;
+let userLat=null,userLng=null;
+let mapScale=1,mapOffX=0,mapOffY=0,isDragging=false,dragStartX=0,dragStartY=0,dragOffX=0,dragOffY=0;
+let staffCount=1;
+
+function inits(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}
+function today(){return new Date().toISOString().slice(0,10)}
+function timeAgo(d){if(!d)return'Never';const diff=Math.floor((new Date()-new Date(d))/86400000);return diff===0?'Today':diff===1?'Yesterday':diff+'d ago'}
+function lastLog(c){return c.logs&&c.logs.length?c.logs[c.logs.length-1]:null}
+function fmtTime(s){return[Math.floor(s/3600),Math.floor((s%3600)/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function distKm(lat1,lon1,lat2,lon2){const R=6371,dLat=(lat2-lat1)*Math.PI/180,dLon=(lon2-lon1)*Math.PI/180,a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}
+function distMi(lat1,lon1,lat2,lon2){return distKm(lat1,lon1,lat2,lon2)*0.621371}
+
+function restockStatus(c){
+  if(c.status!=='Customer'||!c.lastOrder||!c.restockDays)return null;
+  const days=Math.floor((new Date()-new Date(c.lastOrder))/86400000);
+  return{pct:Math.min(100,Math.round((days/c.restockDays)*100)),overdue:days>=c.restockDays,days,cycle:c.restockDays};
+}
+
+function switchTab(t){
+  ['pipeline','map','checkin','clock','email','activity'].forEach(x=>document.getElementById('tab-'+x).style.display=x===t?'':'none');
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',['pipeline','map','checkin','clock','email','activity'][i]===t));
+  if(t==='pipeline'){renderList();renderMetrics();}
+  if(t==='map')renderMap();
+  if(t==='checkin')initCheckin();
+  if(t==='clock')renderWeekly();
+  if(t==='email')renderEmailLog();
+  if(t==='activity')renderActivity();
+}
+
+function renderMetrics(){
+  const el=document.getElementById('metrics-row');if(!el)return;
+  const cust=contacts.filter(c=>c.status==='Customer');
+  const rd=cust.filter(c=>{const r=restockStatus(c);return r&&r.overdue}).length;
+  const fd=contacts.filter(c=>{const l=lastLog(c);return!l||(new Date()-new Date(l.date))/86400000>7}).length;
+  el.innerHTML=`
+    <div class="metric"><div class="mlabel">Total accounts</div><div class="mval">${contacts.length}</div></div>
+    <div class="metric"><div class="mlabel">Customers</div><div class="mval" style="color:var(--gold)">${cust.length}</div></div>
+    <div class="metric"><div class="mlabel">Active</div><div class="mval" style="color:var(--green)">${contacts.filter(c=>c.status==='Active').length}</div></div>
+    <div class="metric"><div class="mlabel">Warm</div><div class="mval" style="color:var(--amber)">${contacts.filter(c=>c.status==='Warm').length}</div></div>
+    <div class="metric"><div class="mlabel">Restock due</div><div class="mval" style="color:var(--red)">${rd}</div></div>
+    <div class="metric"><div class="mlabel">Follow-up due</div><div class="mval" style="color:var(--red)">${fd}</div></div>`;
+}
+
+function buildFilters(){
+  const fw=document.getElementById('filter-wrap');if(!fw)return;
+  ['all',...STATUS_ORDER].forEach(f=>{
+    const on=currentFilter===f;
+    const cls=on?(f==='Customer'?' fbtn on-gold':' fbtn on'):' fbtn';
+    fw.innerHTML+='';
+  });
+  fw.innerHTML=['all',...STATUS_ORDER].map(f=>{
+    const on=currentFilter===f;
+    const cls=on?(f==='Customer'?'fbtn on-gold':'fbtn on'):'fbtn';
+    return`<button class="${cls}" onclick="setFilter('${f}')">${f==='all'?'All':f}</button>`;
+  }).join('');
+}
+
+function setFilter(f){currentFilter=f;buildFilters();renderList()}
+
+function renderList(){
+  buildFilters();
+  const q=(document.getElementById('srch')||{value:''}).value.toLowerCase();
+  const fc=contacts.filter(c=>(currentFilter==='all'||c.status===currentFilter)&&(!q||(c.name+c.business).toLowerCase().includes(q)));
+  const el=document.getElementById('contact-list');if(!el)return;
+  el.innerHTML=fc.length?fc.map(c=>{
+    const r=restockStatus(c);
+    const bc=r?(r.overdue?'var(--red)':'var(--gold)'):'';
+    return`<div class="contact-row" onclick="openDetail(${c.id})">
+      <div class="avatar ${AV_CLS[c.status]||'avp'}">${inits(c.name)}</div>
+      <div class="contact-info">
+        <div class="cname">${c.name} <span class="pill ${PILL_CLS[c.status]||'pp'}" style="font-size:10px">${c.status}</span></div>
+        <div class="csub">${c.business}</div>
+        ${r?`<div class="rbar"><div class="rfill" style="width:${r.pct}%;background:${bc}"></div></div>`:''}
+      </div>
+      <div style="font-size:11px;color:var(--text3);text-align:right;flex-shrink:0;min-width:72px">
+        ${r?(r.overdue?`<span style="color:var(--red);font-weight:700">Restock!</span>`:`<span style="color:var(--gold)">${r.cycle-r.days}d left</span>`):''}
+        <div>${(l=>l?timeAgo(l.date):'No visit')(lastLog(c))}</div>
+      </div>
+    </div>`;
+  }).join(''):`<div class="empty">No accounts found</div>`;
+}
+
+// MAP
+let mapPins=[];
+function renderMap(){
+  const inner=document.getElementById('map-inner');if(!inner)return;
+  inner.querySelectorAll('.pin,.you-pin,.mroad-h,.mroad-v,.mlabel-map').forEach(e=>e.remove());
+  applyMapTransform();
+  // roads
+  [[35,'h'],[55,'h'],[25,'v'],[55,'v'],[75,'v']].forEach(([p,d])=>{
+    const el=document.createElement('div');
+    el.className=d==='h'?'mroad-h':'mroad-v';
+    el.style[d==='h'?'top':'left']=p+'%';
+    el.style[d==='h'?'height':'width']='6px';
+    inner.appendChild(el);
+  });
+  // labels
+  [['US-1',36,26],['Beach St',56,10],['Nova Rd',76,45],['Beville Rd',10,56]].forEach(([t,l,top])=>{
+    const el=document.createElement('div');el.className='mlabel-map';
+    el.style.left=l+'%';el.style.top=top+'%';el.textContent=t;inner.appendChild(el);
+  });
+  mapPins=[];
+  contacts.forEach(c=>{
+    const pin=document.createElement('div');
+    pin.className='pin'+(route.includes(c.id)?' in-route':'');
+    pin.style.left=c.mapX+'%';pin.style.top=c.mapY+'%';
+    const ridx=route.indexOf(c.id);
+    pin.innerHTML=`<div class="pin-circle" style="background:${PIN_COLORS[c.status]||'#888'}"></div><div class="pin-name">${c.business.split(' ').slice(0,2).join(' ')}</div>`;
+    if(ridx>=0)pin.innerHTML=`<div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 4px;border-radius:3px">${ridx+1}</div>`+pin.innerHTML;
+    pin.onclick=()=>{toggleRoute(c.id)};
+    pin.title=`${c.name} — ${c.status}`;
+    inner.appendChild(pin);mapPins.push({id:c.id,pin});
+  });
+  if(userLat&&userLng){
+    const pct=latLngToMapPct(userLat,userLng);
+    const yp=document.createElement('div');yp.className='you-pin';
+    yp.style.left=pct.x+'%';yp.style.top=pct.y+'%';
+    yp.innerHTML='<div class="you-dot"></div>';inner.appendChild(yp);
+  }
+  const svg=document.getElementById('route-svg');svg.innerHTML='';
+  if(route.length>1){
+    for(let i=0;i<route.length-1;i++){
+      const a=contacts.find(c=>c.id===route[i]),b=contacts.find(c=>c.id===route[i+1]);
+      if(!a||!b)continue;
+      const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1',a.mapX);line.setAttribute('y1',a.mapY);
+      line.setAttribute('x2',b.mapX);line.setAttribute('y2',b.mapY);
+      svg.appendChild(line);
+    }
+  }
+  const leg=document.getElementById('map-legend');
+  if(leg)leg.innerHTML=Object.entries(PIN_COLORS).map(([s,c])=>`<div class="legend-item"><div class="ldot" style="background:${c}"></div><span>${s}</span></div>`).join('');
+  renderRouteList();
+  setupMapDrag();
+}
+
+function latLngToMapPct(lat,lng){
+  const minLat=28.80,maxLat=29.35,minLng=-81.15,maxLng=-80.80;
+  return{x:Math.max(5,Math.min(95,((lng-minLng)/(maxLng-minLng))*100)),y:Math.max(5,Math.min(95,(1-(lat-minLat)/(maxLat-minLat))*100))};
+}
+
+function applyMapTransform(){
+  const inner=document.getElementById('map-inner');if(!inner)return;
+  inner.style.transform=`translate(${mapOffX}px,${mapOffY}px) scale(${mapScale})`;
+  inner.style.transformOrigin='0 0';
+}
+
+function mapZoom(dir){
+  mapScale=Math.max(0.7,Math.min(3,mapScale+dir*0.25));applyMapTransform();
+}
+
+function setupMapDrag(){
+  const wrap=document.getElementById('map-wrap');if(!wrap||wrap._dragSet)return;wrap._dragSet=true;
+  wrap.addEventListener('mousedown',e=>{isDragging=true;dragStartX=e.clientX-mapOffX;dragStartY=e.clientY-mapOffY;wrap.classList.add('grabbing')});
+  window.addEventListener('mousemove',e=>{if(!isDragging)return;mapOffX=e.clientX-dragStartX;mapOffY=e.clientY-dragStartY;applyMapTransform()});
+  window.addEventListener('mouseup',()=>{isDragging=false;document.getElementById('map-wrap')?.classList.remove('grabbing')});
+  wrap.addEventListener('wheel',e=>{e.preventDefault();mapZoom(e.deltaY<0?1:-1)},{passive:false});
+  wrap.addEventListener('touchstart',e=>{const t=e.touches[0];isDragging=true;dragStartX=t.clientX-mapOffX;dragStartY=t.clientY-mapOffY},{passive:true});
+  wrap.addEventListener('touchmove',e=>{if(!isDragging)return;const t=e.touches[0];mapOffX=t.clientX-dragStartX;mapOffY=t.clientY-dragStartY;applyMapTransform()},{passive:true});
+  wrap.addEventListener('touchend',()=>{isDragging=false});
+}
+
+function locateMe(){
+  if(!navigator.geolocation){alert('GPS not available.');return;}
+  const btn=document.getElementById('locate-btn');btn.textContent='...';
+  navigator.geolocation.getCurrentPosition(p=>{
+    userLat=p.coords.latitude;userLng=p.coords.longitude;
+    const pct=latLngToMapPct(userLat,userLng);
+    mapOffX=-(pct.x/100*200)-50;mapOffY=-(pct.y/100*200)-80;
+    renderMap();btn.textContent='⊙';
+  },()=>{btn.textContent='⊙';});
+}
+
+function toggleRoute(id){const i=route.indexOf(id);if(i===-1)route.push(id);else route.splice(i,1);renderMap()}
+
+function renderRouteList(){
+  const el=document.getElementById('route-list-el');
+  const btn=document.getElementById('start-route-btn');
+  const rc=document.getElementById('route-count');if(!el)return;
+  if(!route.length){el.innerHTML='<div class="empty" style="padding:16px 0">Select pins or use AI route</div>';if(btn)btn.style.display='none';if(rc)rc.textContent='';return;}
+  if(rc)rc.textContent=`(${route.length} stops)`;if(btn)btn.style.display='';
+  el.innerHTML=`<ol class="route-ol">${route.map(id=>{const c=contacts.find(x=>x.id===id);if(!c)return'';return`<li><div style="flex:1"><div style="font-size:12px;font-weight:600">${c.business}</div><div style="font-size:11px;color:var(--text2)">${c.status} · ${c.address}</div></div><button class="btn btn-sm" onclick="toggleRoute(${c.id});renderMap()">✕</button></li>`;}).join('')}</ol>`;
+  const sum=document.getElementById('route-summary');
+  if(sum)sum.textContent=`${route.length} stops · Est. ${Math.round(route.length*2.4*10)/10} mi`;
+}
+
+async function buildAIRoute(){
+  const btn=document.getElementById('ai-route-btn');btn.disabled=true;btn.innerHTML='<span class="spin"></span> Optimizing...';
+  const snap=contacts.filter(c=>c.status!=='Lost').map(c=>{const l=lastLog(c);const r=restockStatus(c);return{id:c.id,name:c.business,status:c.status,daysSinceVisit:l?Math.floor((new Date()-new Date(l.date))/86400000):999,restockOverdue:r?r.overdue:false,mapX:c.mapX,mapY:c.mapY}});
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,system:'Field sales route optimizer. Return an optimized visit order as a JSON array of IDs only. Prioritize: 1) Customers with restock overdue 2) Accounts not visited 7+ days 3) Geographic efficiency. Return ONLY a JSON array.',messages:[{role:'user',content:'Accounts: '+JSON.stringify(snap)}]})});
+    const data=await resp.json();const txt=data.content.find(b=>b.type==='text')?.text||'[]';
+    const ids=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    if(Array.isArray(ids)&&ids.length){route=ids.filter(id=>contacts.find(c=>c.id===id));renderMap();}
+  }catch(e){alert('AI route unavailable. Select manually.');}
+  btn.disabled=false;btn.innerHTML='✨ AI route';
+}
+
+function clearRoute(){route=[];renderMap()}
+
+// CHECKIN
+function initCheckin(){
+  buildSkuChecks();buildCompChecks();
+  const nl=document.getElementById('nearby-list');
+  if(!nl)return;
+  nl.innerHTML='<div style="font-size:12px;color:var(--text3);padding:8px 0">Getting GPS location...</div>';
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(p=>{
+      userLat=p.coords.latitude;userLng=p.coords.longitude;
+      const badge=document.getElementById('gps-loc-badge');
+      if(badge){badge.style.display='';badge.textContent=`${p.coords.latitude.toFixed(3)}, ${p.coords.longitude.toFixed(3)}`}
+      document.getElementById('gps-banner').className='banner bg';
+      document.getElementById('gps-banner').textContent='GPS verified — showing accounts by distance from your location.';
+      renderNearby();
+    },()=>{
+      document.getElementById('gps-banner').className='banner ba';
+      document.getElementById('gps-banner').textContent='GPS unavailable — showing all accounts. Select one to check in.';
+      userLat=29.2108;userLng=-81.023;
+      renderNearby();
+    },{timeout:8000});
+  } else {
+    document.getElementById('gps-banner').className='banner ba';
+    document.getElementById('gps-banner').textContent='GPS not supported — showing all accounts.';
+    renderNearby();
+  }
+}
+
+function renderNearby(){
+  const nl=document.getElementById('nearby-list');if(!nl)return;
+  const sorted=contacts.filter(c=>c.status!=='Lost').map(c=>{
+    const d=(userLat&&c.lat)?distMi(userLat,userLng,c.lat,c.lng):null;
+    return{...c,distMi:d};
+  }).sort((a,b)=>(a.distMi??999)-(b.distMi??999));
+  nl.innerHTML=sorted.map(c=>`
+    <div class="ci-card${activeCheckinId===c.id?' selected':''}" onclick="selectCheckin(${c.id})">
+      <div class="avatar ${AV_CLS[c.status]||'avp'}" style="width:34px;height:34px;font-size:11px">${inits(c.name)}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600">${c.business}</div>
+        <div style="font-size:11px;color:var(--text2)">${c.name} · <span class="pill ${PILL_CLS[c.status]||'pp'}" style="font-size:10px">${c.status}</span></div>
+      </div>
+      <div class="dist-badge">${c.distMi!==null?Math.round(c.distMi*10)/10+' mi':'—'}</div>
+    </div>`).join('');
+}
+
+function selectCheckin(id){
+  activeCheckinId=id;
+  const c=contacts.find(x=>x.id===id);
+  document.querySelectorAll('.ci-card').forEach(el=>el.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  const dist=c.lat&&userLat?distMi(userLat,userLng,c.lat,c.lng):null;
+  const inRange=dist===null||dist<=0.5;
+  document.getElementById('ci-form').style.display='';
+  document.getElementById('ci-selected-header').innerHTML=`
+    <div class="banner ${inRange?'bg':'br'}" style="margin-bottom:10px">
+      ${inRange?`✓ GPS confirmed — ${c.business} (${dist!==null?Math.round(dist*10)/10+' mi away':'range OK'})`:`⚠ You appear to be ${dist!==null?Math.round(dist*10)/10+' mi':''} from ${c.business}. Move closer to check in.`}
+    </div>`;
+}
+
+function buildSkuChecks(){
+  const el=document.getElementById('sku-checks');if(!el||el.innerHTML)return;
+  el.innerHTML=SKUS.map((s,i)=>`<label><input type="checkbox" id="sku-${i}" value="${s}"> ${s}</label>`).join('');
+}
+
+function buildCompChecks(){
+  const el=document.getElementById('comp-checks');if(!el||el.innerHTML)return;
+  el.innerHTML=COMPETITORS.map((c,i)=>`<label><input type="checkbox" id="comp-${i}" value="${c}"> ${c}</label>`).join('')+
+    `<label style="grid-column:1/-1"><input type="checkbox" id="comp-other-cb" onchange="document.getElementById('comp-other-txt').style.display=this.checked?'':'none'"> Other</label>
+     <input type="text" id="comp-other-txt" placeholder="Competitor name..." style="display:none;grid-column:1/-1;margin-top:4px">`;
+}
+
+function toggleNoSaleReason(){
+  const v=document.querySelector('input[name="sv-sale"]:checked')?.value;
+  document.getElementById('no-sale-reasons').style.display=v==='nosale'?'':'none';
+}
+
+function addStaffRow(){
+  const sl=document.getElementById('staff-list');
+  const div=document.createElement('div');div.className='staff-entry form-grid';div.style.marginTop='8px';
+  div.innerHTML=`<div class="ff"><label>Name</label><input class="staff-name" placeholder="Employee name"></div>
+    <div class="ff"><label>Role</label><select class="staff-role"><option>Owner</option><option>Manager</option><option>Shift lead</option><option>Cashier</option><option>Stock / back office</option><option>Other</option></select></div>`;
+  sl.appendChild(div);
+}
+
+async function aiCleanNotes(inputId,resultId){
+  const ta=document.getElementById(inputId);if(!ta)return;
+  const raw=ta.value.trim();if(!raw){alert('Add notes first.');return;}
+  const res=document.getElementById(resultId);
+  res.innerHTML='<div style="font-size:11px;display:flex;align-items:center;gap:6px;margin-top:8px"><span class="spin"></span> Cleaning notes...</div>';
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:200,system:'Convert rough field sales visit notes into 1-2 clean professional CRM log sentences. Reply with only the cleaned text.',messages:[{role:'user',content:raw}]})});
+    const data=await resp.json();ta.value=data.content.find(b=>b.type==='text')?.text||raw;
+    res.innerHTML='<div class="banner bg" style="margin-top:8px;font-size:11px">✓ Notes cleaned — edit if needed.</div>';
+  }catch(e){res.innerHTML='<div style="font-size:11px;color:var(--red);margin-top:6px">AI unavailable.</div>';}
+}
+
+function submitCheckin(){
+  const c=contacts.find(x=>x.id===activeCheckinId);if(!c){alert('Select an account first.');return;}
+  const skus=SKUS.filter((_,i)=>document.getElementById('sku-'+i)?.checked);
+  const comps=COMPETITORS.filter((_,i)=>document.getElementById('comp-'+i)?.checked);
+  if(document.getElementById('comp-other-cb')?.checked){const ot=document.getElementById('comp-other-txt')?.value.trim();if(ot)comps.push(ot);}
+  const sale=document.querySelector('input[name="sv-sale"]:checked')?.value||'—';
+  const noSaleReasons=sale==='nosale'?[...document.querySelectorAll('.nsr:checked')].map(x=>x.parentElement.textContent.trim()):[];
+  const noSaleOther=document.getElementById('nsr-other')?.value.trim()||'';
+  const staff=[...document.querySelectorAll('.staff-name')].map((n,i)=>({name:n.value.trim(),role:document.querySelectorAll('.staff-role')[i]?.value})).filter(s=>s.name);
+  const entry={
+    date:today(),contact:c.name,business:c.business,
+    skus,comps,sale,noSaleReasons,noSaleOther,
+    brands:document.getElementById('sv-brands')?.value||'',
+    facings:document.getElementById('sv-facings')?.value||'',
+    compFacings:document.getElementById('sv-compfacings')?.value||'',
+    position:document.getElementById('sv-position')?.value||'',
+    productLoc:document.querySelector('input[name="sv-loc"]:checked')?.value||'',
+    posMaterials:[['pos-flyer','Flyer'],['pos-bogo','BOGO'],['pos-sign','Shelf sign'],['pos-counter','Counter display'],['pos-samples','Samples']].filter(([id])=>document.getElementById(id)?.checked).map(([,l])=>l),
+    topCategory:document.querySelector('input[name="sv-cat"]:checked')?.value||'',
+    sellingNotes:document.getElementById('sv-selling')?.value||'',
+    kdm:document.getElementById('sv-kdm')?.value||'',
+    bestTime:document.getElementById('sv-besttime')?.value||'',
+    kdmIn:document.getElementById('sv-kdmin')?.value||'',
+    personality:document.getElementById('sv-personality')?.value||'',
+    approach:document.getElementById('sv-approach')?.value||'',
+    staff,
+    notes:document.getElementById('sv-notes')?.value||''
+  };
+  checkinLog.unshift(entry);
+  c.checkins=(c.checkins||[]);c.checkins.unshift(entry);
+  const logText=`Check-in — ${sale==='sold'?'SOLD':'No sale'+(noSaleReasons.length?' ('+noSaleReasons.join(', ')+')':(noSaleOther?' ('+noSaleOther+')':''))} | SKUs: ${skus.join(', ')||'none'} | Comps: ${comps.join(', ')||'none'} | Brands: ${entry.brands||'?'} total kratom brands | KDM: ${entry.kdm||'—'}${entry.notes?' | '+entry.notes:''}`;
+  c.logs.push({date:today(),text:logText,type:'checkin'});
+  if(entry.kdm&&!c.notes.includes(entry.kdm))c.notes+=(c.notes?' ':'')+'KDM: '+entry.kdm+', best time: '+entry.bestTime+'.';
+  document.getElementById('ci-form').style.display='none';
+  document.getElementById('ci-selected-header').innerHTML='';
+  activeCheckinId=null;
+  document.querySelectorAll('.ci-card').forEach(el=>el.classList.remove('selected'));
+  SKUS.forEach((_,i)=>{const el=document.getElementById('sku-'+i);if(el)el.checked=false});
+  COMPETITORS.forEach((_,i)=>{const el=document.getElementById('comp-'+i);if(el)el.checked=false});
+  ['sv-notes','sv-brands','sv-facings','sv-compfacings','sv-kdm','sv-selling','nsr-other'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('gps-banner').className='banner bg';
+  document.getElementById('gps-banner').textContent='✓ Check-in submitted for '+c.business+'!';
+  renderCiLog();renderMetrics();renderList();
+}
+
+function renderCiLog(){
+  const el=document.getElementById('ci-log');if(!el)return;
+  if(!checkinLog.length){el.innerHTML='<div class="empty" style="padding:14px 0">No check-ins yet today</div>';return;}
+  el.innerHTML=checkinLog.slice(0,8).map(e=>`
+    <div style="display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="color:var(--green);font-size:16px;line-height:1">✓</span>
+      <div>
+        <div style="font-size:12px;font-weight:600">${e.business} <span style="font-weight:400;color:var(--text2)">· ${e.date}</span></div>
+        <div style="font-size:11px;color:var(--text2)">${e.sale==='sold'?'✓ Sale':'✕ No sale'} · ${e.skus.join(', ')||'no SKUs'} · Comps: ${e.comps.join(', ')||'none'}</div>
+        ${e.notes?`<div style="font-size:11px;color:var(--text2);margin-top:2px">${e.notes}</div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+// CLOCK
+let gpsMileageTotal=0;
+let lastGpsPos=null;
+let gpsWatchId=null;
+
+function clockIn(){
+  if(clockedIn)return;
+  clockedIn=true;clockPaused=false;pausedTotal=0;clockStart=Date.now();
+  document.getElementById('ci-btn2').disabled=true;
+  document.getElementById('pause-btn').disabled=false;
+  document.getElementById('co-btn').disabled=false;
+  const badge=document.getElementById('clock-badge');badge.className='pill pa';badge.textContent='Clocked in';
+  const gpsEl=document.getElementById('clock-gps');
+  gpsEl.className='banner bg';gpsEl.textContent='Clocked in at '+new Date().toLocaleTimeString();
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(p=>{
+      gpsEl.textContent='Clocked in at '+new Date().toLocaleTimeString()+' — GPS: '+p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4);
+      lastGpsPos={lat:p.coords.latitude,lng:p.coords.longitude};
+    },()=>{});
+    gpsWatchId=navigator.geolocation.watchPosition(p=>{
+      if(lastGpsPos&&!clockPaused){
+        const d=distMi(lastGpsPos.lat,lastGpsPos.lng,p.coords.latitude,p.coords.longitude);
+        if(d>0.02)gpsMileageTotal=Math.round((gpsMileageTotal+d)*100)/100;
+      }
+      lastGpsPos={lat:p.coords.latitude,lng:p.coords.longitude};
+      const el=document.getElementById('mile-today');
+      if(el)el.textContent='Miles tracked today: '+Math.round(gpsMileageTotal*10)/10+' mi';
+    },{enableHighAccuracy:true,timeout:5000});
+  }
+  clockInterval=setInterval(()=>{
+    if(clockPaused)return;
+    const secs=Math.floor((Date.now()-clockStart-pausedTotal)/1000);
+    const el=document.getElementById('clock-disp');if(el)el.textContent=fmtTime(secs);
+  },1000);
+}
+
+function togglePause(){
+  if(!clockedIn)return;
+  if(!clockPaused){
+    clockPaused=true;pauseStart=Date.now();
+    document.getElementById('pause-btn').textContent='▶ Resume';
+    document.getElementById('clock-badge').textContent='Paused';
+    document.getElementById('clock-badge').className='pill pw';
+  } else {
+    pausedTotal+=Date.now()-pauseStart;pauseStart=null;clockPaused=false;
+    document.getElementById('pause-btn').textContent='⏸ Pause';
+    document.getElementById('clock-badge').textContent='Clocked in';
+    document.getElementById('clock-badge').className='pill pa';
+  }
+}
+
+function clockOut(){
+  if(!clockedIn)return;
+  clearInterval(clockInterval);
+  if(gpsWatchId)navigator.geolocation.clearWatch(gpsWatchId);
+  const dur=Math.floor((Date.now()-clockStart-pausedTotal)/1000);
+  const now=new Date();
+  weeklyLog.push({day:now.toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric'}),in:new Date(clockStart).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),out:now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),hours:Math.floor(dur/3600)+'h '+Math.floor((dur%3600)/60)+'m',miles:Math.round(gpsMileageTotal*10)/10+''});
+  clockedIn=false;clockPaused=false;clockStart=null;gpsMileageTotal=0;lastGpsPos=null;
+  document.getElementById('ci-btn2').disabled=false;
+  document.getElementById('pause-btn').disabled=true;document.getElementById('pause-btn').textContent='⏸ Pause';
+  document.getElementById('co-btn').disabled=true;
+  const badge=document.getElementById('clock-badge');badge.className='pill pl';badge.textContent='Clocked out';
+  const el=document.getElementById('clock-disp');if(el)el.textContent='00:00:00';
+  renderWeekly();
+}
+
+function renderWeekly(){
+  const el=document.getElementById('weekly-log');if(!el)return;
+  const totalH=weeklyLog.reduce((a,r)=>{const m=r.hours.match(/(\d+)h (\d+)m/);return a+(m?parseInt(m[1])*60+parseInt(m[2]):0)},0);
+  const totalMi=weeklyLog.reduce((a,r)=>a+parseFloat(r.miles||0),0);
+  el.innerHTML=weeklyLog.map(r=>`<div class="week-row"><span style="color:var(--text2)">${r.day}</span><span>${r.in}</span><span>${r.out}</span><span style="font-weight:500">${r.hours}</span><span style="font-weight:500">${r.miles} mi</span></div>`).join('')+
+    `<div class="week-row" style="font-weight:600;border-top:2px solid var(--border);margin-top:4px"><span>Total</span><span></span><span></span><span>${Math.floor(totalH/60)}h ${totalH%60}m</span><span>${Math.round(totalMi*10)/10} mi</span></div>`;
+}
+
+// EMAIL
+function renderEmailLog(){
+  const el=document.getElementById('email-log');if(!el)return;
+  const all=[];
+  contacts.forEach(c=>(c.emails||[]).forEach(e=>all.push({...e,contact:c.name,business:c.business,cid:c.id})));
+  all.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  el.innerHTML=all.length?all.map(e=>`
+    <div class="email-thread" onclick="openDetail(${e.cid})">
+      <div class="email-msg sent">
+        <div class="email-meta"><span>${e.contact} · ${e.business}</span><span>${e.date}</span></div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:3px">${e.subject}</div>
+        <div style="font-size:12px;color:var(--text2)">${e.body.slice(0,120)}${e.body.length>120?'...':''}</div>
+      </div>
+    </div>`).join(''):`<div class="empty">No emails sent yet. Connect your email or compose from a contact.</div>`;
+}
+
+function openEmailSettings(){
+  document.getElementById('modal-root').innerHTML=`
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modal-hdr"><h3>Connect email account</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+        <div class="banner bb" style="margin-bottom:12px">Connect your email so messages sent from the CRM are tracked on account timelines. OAuth login — your credentials are never stored here.</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <button class="btn" style="justify-content:center;padding:10px" onclick="alert('Gmail OAuth — deploy to a server to enable real OAuth flow. In the deployed app this links to Google login.')">📧 Connect Gmail</button>
+          <button class="btn" style="justify-content:center;padding:10px" onclick="alert('Outlook OAuth — deploy to a server to enable real OAuth flow.')">📨 Connect Outlook</button>
+        </div>
+        <div class="sec-hdr">AI autonomous follow-up</div>
+        <div class="banner ba" style="margin-bottom:10px">When enabled, AI will send a follow-up email 48 hours after a check-in if no manual email has been sent. You approve the draft before it sends.</div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+          <input type="checkbox" id="auto-followup"> Enable AI autonomous follow-up (approval required)
+        </label>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="closeModal()">Save settings</button></div>
+      </div>
+    </div>`;
+}
+
+function openComposeModal(cid){
+  const c=cid?contacts.find(x=>x.id===cid):null;
+  document.getElementById('modal-root').innerHTML=`
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modal-hdr"><h3>Compose email</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+        ${!c?`<div class="ff" style="margin-bottom:10px"><label>Account</label><select id="compose-account"><option value="">— select account —</option>${contacts.filter(x=>x.email).map(x=>`<option value="${x.id}">${x.business} (${x.email})</option>`).join('')}</select></div>`:`<div class="banner bb" style="margin-bottom:10px">To: ${c.name} &lt;${c.email}&gt; · ${c.business}</div>`}
+        <div class="ff" style="margin-bottom:10px"><label>Subject</label><input id="compose-subject" value="${c?'Following up — Vivazen · '+c.business:''}"></div>
+        <div class="ff" style="margin-bottom:10px"><label>Message</label><textarea id="compose-body" style="min-height:140px" placeholder="Write your message..."></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm" onclick="aiDraftEmail(${cid||'null'})">✨ AI draft</button>
+          <button class="btn btn-sm" onclick="aiDraftEmail(${cid||'null'},true)">✨ AI autonomous draft</button>
+          <div style="flex:1"></div>
+          <button class="btn" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="sendEmail(${cid||'null'})">↗ Send</button>
+        </div>
+        <div id="compose-ai-res"></div>
+      </div>
+    </div>`;
+}
+
+async function aiDraftEmail(cid,autonomous){
+  const c=cid?contacts.find(x=>x.id===cid):contacts.find(x=>x.id===parseInt(document.getElementById('compose-account')?.value));
+  if(!c){alert('Select an account first.');return;}
+  const res=document.getElementById('compose-ai-res');
+  res.innerHTML='<div style="font-size:11px;display:flex;align-items:center;gap:6px;margin-top:8px"><span class="spin"></span> Drafting email...</div>';
+  const context=`Contact: ${c.name}, Business: ${c.business}, Status: ${c.status}, Notes: ${c.notes||'none'}, Recent logs: ${c.logs.slice(-3).map(l=>l.date+': '+l.text).join('; ')||'none'}`;
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,system:`You are Alex Nusbaum, a Vivazen territory sales rep in Daytona Beach FL. Write a ${autonomous?'autonomous follow-up':'professional sales follow-up'} email to a convenience or smoke shop contact. Keep it friendly, concise, and specific to their account. Return JSON: {"subject":"","body":""}`,messages:[{role:'user',content:context}]})});
+    const data=await resp.json();const txt=data.content.find(b=>b.type==='text')?.text||'{}';
+    const p=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    if(p.subject){const s=document.getElementById('compose-subject');if(s)s.value=p.subject;}
+    if(p.body){const b=document.getElementById('compose-body');if(b)b.value=p.body;}
+    res.innerHTML=`<div class="banner bg" style="margin-top:8px;font-size:11px">✓ AI drafted${autonomous?' (autonomous mode)':''} — review and edit before sending.</div>`;
+  }catch(e){res.innerHTML='<div style="font-size:11px;color:var(--red);margin-top:6px">AI unavailable.</div>';}
+}
+
+function sendEmail(cid){
+  const acctId=cid||(parseInt(document.getElementById('compose-account')?.value)||null);
+  const c=acctId?contacts.find(x=>x.id===acctId):null;
+  const subject=document.getElementById('compose-subject')?.value.trim();
+  const body=document.getElementById('compose-body')?.value.trim();
+  if(!subject||!body){alert('Subject and message are required.');return;}
+  const entry={date:today(),subject,body,sent:true};
+  if(c){c.emails=(c.emails||[]);c.emails.push(entry);c.logs.push({date:today(),text:'Email sent: '+subject,type:'email'});}
+  emailLog.unshift({...entry,contact:c?.name||'Unknown',business:c?.business||'',cid:acctId});
+  closeModal();renderEmailLog();renderActivity();
+  alert('Email logged. Connect Gmail/Outlook in settings to actually send.');
+}
+
+// ACTIVITY
+function renderActivity(){
+  const el=document.getElementById('activity-log');if(!el)return;
+  const all=[];
+  contacts.forEach(c=>(c.logs||[]).forEach(l=>all.push({...l,contact:c.name,business:c.business,cid:c.id})));
+  all.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const icon={checkin:'📍',email:'✉',log:'📝'};
+  el.innerHTML=all.length?all.map(l=>`
+    <div class="log-entry" style="cursor:pointer" onclick="openDetail(${l.cid})">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;font-weight:600">${icon[l.type]||'📝'} ${l.contact} <span style="font-weight:400;color:var(--text2)">· ${l.business}</span></span>
+        <span class="ldate">${l.date}</span>
+      </div>
+      <div class="ltext">${l.text}</div>
+    </div>`).join(''):`<div class="empty">No activity yet</div>`;
+}
+
+// ADD / EDIT CONTACT
+function openAdd(){
+  document.getElementById('modal-root').innerHTML=`
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modal-hdr"><h3>Add account</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+        <div class="form-grid">
+          <div class="ff"><label>Business name *</label><input id="f-biz" placeholder="Sunrise Smoke Shop"></div>
+          <div class="ff"><label>City</label><input id="f-city" placeholder="Daytona Beach"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <button class="btn btn-sm" onclick="runEnrich()">✨ AI Enrich</button>
+          <button class="btn btn-sm" onclick="openSunbiz()">🏛 SunBiz</button>
+        </div>
+        <div id="enrich-res"></div>
+        <div class="form-grid">
+          <div class="ff"><label>Contact name *</label><input id="f-name"></div>
+          <div class="ff"><label>Phone</label><input id="f-phone"></div>
+          <div class="ff"><label>Email</label><input id="f-email"></div>
+          <div class="ff"><label>Status</label><select id="f-status">${STATUS_ORDER.map(s=>`<option>${s}</option>`).join('')}</select></div>
+          <div class="ff full"><label>Address</label><input id="f-address"></div>
+          <div class="ff"><label>Last order date (customers)</label><input type="date" id="f-lastorder"></div>
+          <div class="ff"><label>Restock cycle (days)</label><input type="number" id="f-restock" placeholder="e.g. 14"></div>
+          <div class="ff full"><label>Notes</label><textarea id="f-notes"></textarea></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveContact()">✓ Save account</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function runEnrich(){
+  const biz=document.getElementById('f-biz').value.trim();
+  const city=document.getElementById('f-city').value.trim()||'Daytona Beach';
+  if(!biz){alert('Enter business name first.');return;}
+  const res=document.getElementById('enrich-res');
+  res.innerHTML='<div style="font-size:11px;display:flex;align-items:center;gap:6px;margin-bottom:8px"><span class="spin"></span> Searching...</div>';
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,system:'CRM assistant. Use web search to find owner name, phone, email, address for a Florida retail business. Return ONLY valid JSON: {"owner":"","phone":"","email":"","address":"","confidence":"high|medium|low","note":""}',tools:[{type:'web_search_20250305',name:'web_search'}],messages:[{role:'user',content:`Business: "${biz}", City: "${city} FL"`}]})});
+    const data=await resp.json();
+    const txt=data.content.filter(b=>b.type==='text').map(b=>b.text).join('').replace(/```json|```/g,'').trim();
+    const p=JSON.parse(txt);
+    if(p.owner)document.getElementById('f-name').value=p.owner;
+    if(p.phone)document.getElementById('f-phone').value=p.phone;
+    if(p.email)document.getElementById('f-email').value=p.email;
+    if(p.address)document.getElementById('f-address').value=p.address;
+    res.innerHTML=`<div class="banner bg" style="margin-bottom:8px;font-size:11px">✓ AI filled fields · ${p.confidence} confidence${p.note?' · '+p.note:''}</div>`;
+  }catch(e){res.innerHTML='<div style="font-size:11px;color:var(--red);margin-bottom:6px">Could not enrich. Fill manually.</div>';}
+}
+
+function openSunbiz(){
+  const biz=document.getElementById('f-biz')?.value.trim();if(!biz){alert('Enter business name first.');return;}
+  window.open('https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?inquiryType=EntityName&searchTerm=EntityName&entityName='+encodeURIComponent(biz),'_blank');
+}
+
+function saveContact(id){
+  const name=document.getElementById('f-name').value.trim();
+  const biz=document.getElementById('f-biz').value.trim();
+  if(!name||!biz){alert('Name and business are required.');return;}
+  if(id){
+    const c=contacts.find(x=>x.id===id);if(!c)return;
+    c.name=name;c.business=biz;c.phone=document.getElementById('f-phone').value;c.email=document.getElementById('f-email').value;
+    c.address=document.getElementById('f-address').value;c.status=document.getElementById('f-status').value;
+    c.notes=document.getElementById('f-notes').value;
+    const lo=document.getElementById('f-lastorder')?.value;if(lo)c.lastOrder=lo;
+    const rd=parseInt(document.getElementById('f-restock')?.value);if(rd)c.restockDays=rd;
+  } else {
+    contacts.unshift({id:nextId++,name,business:biz,phone:document.getElementById('f-phone').value,email:document.getElementById('f-email').value,address:document.getElementById('f-address').value,status:document.getElementById('f-status').value,notes:document.getElementById('f-notes').value,lastOrder:document.getElementById('f-lastorder')?.value||null,restockDays:parseInt(document.getElementById('f-restock')?.value)||null,mapX:Math.round(15+Math.random()*70),mapY:Math.round(15+Math.random()*70),logs:[],emails:[],checkins:[],lat:null,lng:null});
+  }
+  closeModal();renderList();renderMetrics();
+}
+
+function openEdit(id){
+  const c=contacts.find(x=>x.id===id);if(!c)return;
+  closeModal();
+  document.getElementById('modal-root').innerHTML=`
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modal-hdr"><h3>Edit account</h3><button class="btn btn-sm" onclick="closeModal()">✕</button></div>
+        <div class="form-grid">
+          <div class="ff"><label>Business name *</label><input id="f-biz" value="${c.business}"></div>
+          <div class="ff"><label>City</label><input id="f-city" value="${(c.address.split(',')[1]||'').trim()}"></div>
+        </div>
+        <div class="form-grid">
+          <div class="ff"><label>Contact name *</label><input id="f-name" value="${c.name}"></div>
+          <div class="ff"><label>Phone</label><input id="f-phone" value="${c.phone||''}"></div>
+          <div class="ff"><label>Email</label><input id="f-email" value="${c.email||''}"></div>
+          <div class="ff"><label>Status</label><select id="f-status">${STATUS_ORDER.map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}</select></div>
+          <div class="ff full"><label>Address</label><input id="f-address" value="${c.address||''}"></div>
+          <div class="ff"><label>Last order date</label><input type="date" id="f-lastorder" value="${c.lastOrder||''}"></div>
+          <div class="ff"><label>Restock cycle (days)</label><input type="number" id="f-restock" value="${c.restockDays||''}"></div>
+          <div class="ff full"><label>Notes</label><textarea id="f-notes">${c.notes||''}</textarea></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn" onclick="openDetail(${c.id})">Cancel</button>
+          <button class="btn btn-primary" onclick="saveContact(${c.id})">✓ Save changes</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function openDetail(id){
+  const c=contacts.find(x=>x.id===id);if(!c)return;
+  const r=restockStatus(c);
+  document.getElementById('modal-root').innerHTML=`
+    <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <div class="modal-hdr">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="avatar ${AV_CLS[c.status]||'avp'}" style="width:40px;height:40px;font-size:13px">${inits(c.name)}</div>
+            <div><div style="font-size:15px;font-weight:600">${c.name}</div><div style="font-size:12px;color:var(--text2)">${c.business}</div></div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm" onclick="openEdit(${c.id})">✏ Edit</button>
+            <button class="btn btn-sm" onclick="closeModal()">✕</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:7px;margin-bottom:12px;align-items:center;flex-wrap:wrap">
+          <span class="pill ${PILL_CLS[c.status]||'pp'}">${c.status}</span>
+          <select style="padding:3px 8px;font-size:12px;width:auto;border:1px solid var(--border);border-radius:var(--rsm);font-family:var(--font)" onchange="updateStatus(${c.id},this.value)">
+            ${STATUS_ORDER.map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}
+          </select>
+          <button class="btn btn-sm" onclick="openComposeModal(${c.id})">✉ Email</button>
+          <button class="btn btn-sm" onclick="window.open('https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?inquiryType=EntityName&searchTerm=EntityName&entityName='+encodeURIComponent('${c.business}'),'_blank')">🏛 SunBiz</button>
+        </div>
+        ${r?`<div class="banner ${r.overdue?'br':'bgold'}" style="margin-bottom:10px">${r.overdue?`⚠ Restock overdue — last order ${r.days} days ago (cycle: ${r.cycle}d)`:`⏳ Restock in ${r.cycle-r.days} days (${r.pct}% of cycle)`}</div>`:''}
+        <div class="sec-hdr">Contact info</div>
+        <div class="info-row"><span class="ikey">Phone</span><span>${c.phone||'—'}</span></div>
+        <div class="info-row"><span class="ikey">Email</span><span>${c.email||'—'}</span></div>
+        <div class="info-row"><span class="ikey">Address</span><span>${c.address||'—'}</span></div>
+        ${c.lastOrder?`<div class="info-row"><span class="ikey">Last order</span><span>${c.lastOrder} · every ${c.restockDays}d</span></div>`:''}
+        ${c.notes?`<div class="banner bb" style="margin-top:10px;font-size:12px">${c.notes}</div>`:''}
+        <div class="sec-hdr">Interaction log</div>
+        <div style="margin-bottom:12px">
+          ${c.logs.length?c.logs.slice().reverse().slice(0,6).map(l=>`<div class="log-entry"><div class="ldate">${l.date} ${l.type==='checkin'?'· check-in':l.type==='email'?'· email':''}</div><div class="ltext">${l.text}</div></div>`).join(''):`<div style="font-size:12px;color:var(--text3);padding:6px 0">No interactions yet.</div>`}
+        </div>
+        <div class="sec-hdr">Log interaction</div>
+        <textarea id="dl-${c.id}" placeholder="Quick notes..." style="margin-bottom:7px"></textarea>
+        <div id="dl-ai-${c.id}" style="margin-bottom:8px"></div>
+        <div style="display:flex;gap:6px;margin-bottom:12px">
+          <button class="btn btn-sm" onclick="aiCleanNotes('dl-${c.id}','dl-ai-${c.id}')">✨ AI clean</button>
+          <button class="btn btn-primary btn-sm" onclick="saveDetailLog(${c.id})">✓ Save log</button>
+        </div>
+        <button class="btn btn-sm" onclick="aiFollowUp(${c.id})">→ AI follow-up suggestion</button>
+        <div id="ai-fu-${c.id}" style="margin-top:8px"></div>
+      </div>
+    </div>`;
+}
+
+function updateStatus(id,s){const c=contacts.find(x=>x.id===id);if(c){c.status=s;renderList();renderMetrics();}}
+
+function saveDetailLog(id){
+  const ta=document.getElementById('dl-'+id);if(!ta)return;
+  const txt=ta.value.trim();if(!txt)return;
+  const c=contacts.find(x=>x.id===id);if(!c)return;
+  c.logs.push({date:today(),text:txt,type:'log'});
+  closeModal();openDetail(id);renderMetrics();
+}
+
+async function aiFollowUp(id){
+  const c=contacts.find(x=>x.id===id);if(!c)return;
+  const el=document.getElementById('ai-fu-'+id);
+  el.innerHTML='<div style="font-size:11px;display:flex;align-items:center;gap:5px"><span class="spin"></span> Thinking...</div>';
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:250,system:'You are a sales coach for Vivazen natural functional shots sold to convenience and smoke shops in Daytona Beach FL. Give a specific 2-3 sentence next-step recommendation based on the account data.',messages:[{role:'user',content:`Contact: ${c.name}, Business: ${c.business}, Status: ${c.status}, Notes: ${c.notes||'none'}, Recent logs: ${c.logs.slice(-3).map(l=>l.date+': '+l.text).join('; ')||'none'}`}]})});
+    const data=await resp.json();
+    el.innerHTML=`<div class="banner bg" style="font-size:12px"><strong>Suggested next step:</strong> ${data.content.find(b=>b.type==='text')?.text||''}</div>`;
+  }catch(e){el.innerHTML='<div style="font-size:11px;color:var(--red)">AI unavailable.</div>';}
+}
+
+function closeModal(){document.getElementById('modal-root').innerHTML='';}
+
+renderList();renderMetrics();buildFilters();renderWeekly();
+</script>
+</body>
+</html>
